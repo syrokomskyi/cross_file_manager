@@ -4,25 +4,25 @@
 ![Supported platforms](https://badgen.net/pub/flutter-platform/cross_file_manager?style=for-the-badge)
 ![Supported SDKs](https://badgen.net/pub/dart-platform/cross_file_manager?style=for-the-badge)
 
-![Cover - Cross File Manager](https://raw.githubusercontent.com/signmotion/cross_file_manager/master/images/cover.webp)
+![Cover - Cross File Manager](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/cover.webp)
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Pub Package](https://img.shields.io/pub/v/cross_file_manager.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/cross_file_manager)
-[![Code Size](https://img.shields.io/github/languages/code-size/signmotion/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/cross_file_manager)
+[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/cross_file_manager)
 [![Publisher](https://img.shields.io/pub/publisher/cross_file_manager?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/signmotion/cross_file_manager/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/signmotion/cross_file_manager/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/signmotion/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/cross_file_manager/pulls)
-[![Issues](https://img.shields.io/github/issues/signmotion/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/cross_file_manager/issues)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/cross_file_manager/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/cross_file_manager/actions)
+[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/cross_file_manager/pulls)
+[![Issues](https://img.shields.io/github/issues/syrokomskyi/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/cross_file_manager/issues)
 [![Pub Score](https://img.shields.io/pub/points/cross_file_manager?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/cross_file_manager/score)
 
 Transparent reading of files from Flutter assets, Internet (by URL), zip archives by uploader priority.
-The easy-to-use and [well-tested](https://github.com/signmotion/cross_file_manager/tree/master/test) package.
+The easy-to-use and [well-tested](https://github.com/syrokomskyi/cross_file_manager/tree/master/test) package.
 Feel free to use it in your awesome project.
 
-[![CodeFactor](https://codefactor.io/repository/github/signmotion/cross_file_manager/badge?style=for-the-badge)](https://codefactor.io/repository/github/signmotion/cross_file_manager)
+[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/cross_file_manager/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/cross_file_manager)
 
-Share some ❤️ and star repo to support the [Cross File Manager](https://github.com/signmotion/cross_file_manager).
+Share some ❤️ and star repo to support the [Cross File Manager](https://github.com/syrokomskyi/cross_file_manager).
 
 _If you write an article about **CrossFileManager** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
 
@@ -30,7 +30,7 @@ _If you write an article about **CrossFileManager** or any of [these](https://pu
 
 We can choose with **CrossFileManager** the priority for uploaders yourself. For example, if the file is not in the assets, an attempt will be made to get the file from the cloud.
 
-Can develop own loader for download files from Firebase, Firestore, Amazon AWS, Google Drive, Microsoft Azure Cloud Storage, OneDrive, Dropbox, etc. - any data source can be included in the CrossFileManager. See `class Loader` and [already implemented loaders](https://github.com/signmotion/cross_file_manager/tree/master/lib/src/loaders).
+Can develop own loader for download files from Firebase, Firestore, Amazon AWS, Google Drive, Microsoft Azure Cloud Storage, OneDrive, Dropbox, etc. - any data source can be included in the CrossFileManager. See `class Loader` and [already implemented loaders](https://github.com/syrokomskyi/cross_file_manager/tree/master/lib/src/loaders).
 
 Can retrieve the needed file from an archive. It comes in handy when you need to download thousands of small files.
 
@@ -45,7 +45,7 @@ Able to download files in formats:
 
 ### How it works
 
-[<img src="https://raw.githubusercontent.com/signmotion/cross_file_manager/master/images/request_response.webp" width="600"/>](https://raw.githubusercontent.com/signmotion/cross_file_manager/master/images/request_response.webp)
+[<img src="https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/request_response.webp" width="600"/>](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/request_response.webp)
 
 ## 🚀 Usage
 
@@ -102,7 +102,7 @@ It will return the first file found.
 
 See `example/main.dart` for more use cases:
 
-[<img src="https://raw.githubusercontent.com/signmotion/cross_file_manager/master/images/screenshots/zip_assets_demo.webp" width="600"/>](https://github.com/signmotion/cross_file_manager/tree/master/example)
+[<img src="https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/screenshots/zip_assets_demo.webp" width="600"/>](https://github.com/syrokomskyi/cross_file_manager/tree/master/example)
 
 ## ✨ What's New
 
@@ -110,7 +110,7 @@ Look at [changelog](https://pub.dev/packages/cross_file_manager/changelog).
 
 ## 👋 Welcome
 
-If you encounter any problems, feel free to [open an issue](https://github.com/signmotion/cross_file_manager/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/signmotion/cross_file_manager/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/cross_file_manager/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/cross_file_manager/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
 
 Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
 
@@ -122,7 +122,7 @@ If this is your first contribution, I'll leave you with some of the best links I
 - [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
 
 The package **CrossFileManager** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/signmotion/cross_file_manager). Feel free to report issues
+[GitHub](https://github.com/syrokomskyi/cross_file_manager). Feel free to report issues
 or create a pull-request there.
 
 General questions are best asked on
@@ -152,4 +152,4 @@ Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambit
 
 Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/signmotion/fresher "Keeps Projects Up to Date")
+[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
