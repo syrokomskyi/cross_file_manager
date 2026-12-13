@@ -14,7 +14,7 @@ abstract class BaseMemoryCache {
   late final MemoryCacheStore _store;
 
   /// \todo Define limits into the config.
-  /// \todo Wrap to own Cache<T>?
+  /// \todo Wrap to own `Cache<T>`?
   @protected
   late final Cache<bool?> cacheExists;
 

@@ -1,4 +1,4 @@
-library cross_file_manager;
+library;
 
 export 'src/loaders/cached_plain_firebase_loader.dart';
 export 'src/loaders/cached_zip_firebase_loader.dart';
