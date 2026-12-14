@@ -4,6 +4,7 @@ All notable changes to the project `CrossFileManager` will be documented in this
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 ## Unreleased
+- Deleted the vacuous `expect(true, isTrue)` placeholder test; the real loader coverage (zip, url) is unaffected.
 
 - Fixed the zip asset lookup on Windows: logical asset paths inside zip archives are now joined with posix separators, as asset keys require on every platform.
 - Fixed the url joining on Windows: both url loaders now join base urls with posix separators, as urls require on every platform.
