@@ -56,12 +56,14 @@ abstract class ZipLoader extends Loader {
 
     // decompose the path, download and extract the file from archive
     // look at any zip file into the url
-    final splits = p.split(p.withoutExtension(path));
+    // Asset keys are posix-style on every platform, so the logical
+    // decomposition must not depend on the host path separators.
+    final splits = p.posix.split(p.posix.withoutExtension(path));
     File? foundFile;
     late String subPath;
     for (var i = splits.length - 1; i > 0; --i) {
       final subSplits = splits.sublist(0, i);
-      subPath = '${p.joinAll(subSplits)}.zip';
+      subPath = '${p.posix.joinAll(subSplits)}.zip';
       log('$runtimeType subPath `$subPath` for search `$path`');
       if (await sourceLoader.exists(subPath)) {
         final subFile = await sourceLoader.loadFile(subPath);
