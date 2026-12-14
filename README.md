@@ -1,155 +1,176 @@
-# Cross File Manager
+[warpgogol®](https://warpgogol.com) · open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/cross_file_manager?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/cross_file_manager?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/cross_file_manager?style=for-the-badge)
+Load files in Flutter apps without caring where they live: assets, the filesystem, URLs, Firebase, or inside zip archives — a chain of loaders tries each source by priority and returns the first hit as a string, file, or image.
+Loader order is the priority order — the first loader that finds the path wins, and the rest are never asked.
 
-![Cover - Cross File Manager](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/cover.webp)
+[![Pub version](https://img.shields.io/pub/v/cross_file_manager.svg)](https://pub.dev/packages/cross_file_manager)
+[![CI](https://github.com/syrokomskyi/cross_file_manager/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/syrokomskyi/cross_file_manager/actions/workflows/flutter-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/cross_file_manager)](https://pub.dev/packages/cross_file_manager/score)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/cross_file_manager.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/cross_file_manager)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/cross_file_manager)
-[![Publisher](https://img.shields.io/pub/publisher/cross_file_manager?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[pub.dev](https://pub.dev/packages/cross_file_manager) | [API reference](https://pub.dev/documentation/cross_file_manager/latest/) | [Repository](https://github.com/syrokomskyi/cross_file_manager) | [License](https://github.com/syrokomskyi/cross_file_manager/blob/master/LICENSE)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/cross_file_manager/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/cross_file_manager/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/cross_file_manager/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/cross_file_manager?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/cross_file_manager/issues)
-[![Pub Score](https://img.shields.io/pub/points/cross_file_manager?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/cross_file_manager/score)
+## Quick start
 
-Transparent reading of files from Flutter assets, Internet (by URL), zip archives by uploader priority.
-The easy-to-use and [well-tested](https://github.com/syrokomskyi/cross_file_manager/tree/master/test) package.
-Feel free to use it in your awesome project.
+### AI-agent-assisted use
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/cross_file_manager/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/cross_file_manager)
+Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
 
-Share some ❤️ and star repo to support the [Cross File Manager](https://github.com/syrokomskyi/cross_file_manager).
+**Integrate the package into your project:**
 
-_If you write an article about **CrossFileManager** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
+> Add the Flutter package `cross_file_manager` to this project. Use `package:cross_file_manager/cross_file_manager.dart` and the package's `CrossFileManager` with its loaders instead of handwritten asset-and-network fallback code. Create a minimal working example and make any required `pubspec.yaml` changes.
 
-## 🌟 Features
+**Ship heavy assets as a zip archive:**
 
-We can choose with **CrossFileManager** the priority for uploaders yourself. For example, if the file is not in the assets, an attempt will be made to get the file from the cloud.
+> Load game assets through `cross_file_manager` in a Flutter application: configure a manager that tries plain assets first and falls back to a zip archive, load one text file and one image through it, and make any required project changes.
 
-Can develop own loader for download files from Firebase, Firestore, Amazon AWS, Google Drive, Microsoft Azure Cloud Storage, OneDrive, Dropbox, etc. - any data source can be included in the CrossFileManager. See `class Loader` and [already implemented loaders](https://github.com/syrokomskyi/cross_file_manager/tree/master/lib/src/loaders).
+### Deterministic setup
 
-Can retrieve the needed file from an archive. It comes in handy when you need to download thousands of small files.
+Install the package:
 
-Can memorize a received file and retrieve it from local storage the next time it is requested.
+```sh
+flutter pub add cross_file_manager
+```
 
-Able to download files in formats:
-
-- `String`
-- `Image` like `dart.ui`
-- `Image` like `package:flutter/widgets.dart`
-- `File`, binary data
-
-### How it works
-
-[<img src="https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/request_response.webp" width="600"/>](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/request_response.webp)
-
-## 🚀 Usage
-
-### Create a Manager for App
+Import it:
 
 ```dart
-final fm = CrossFileManager.create(
+import 'package:cross_file_manager/cross_file_manager.dart';
+```
+
+```dart
+final fm = await CrossFileManager.create(
+  loaders: const [
+    PlainAssetsLoader(),
+    ZipAssetsLoader(),
+    PlainUrlLoader(),
+  ],
+);
+
+final text = await fm.loadString('assets/config.json');
+final image = await fm.loadImageWidget('assets/hero.webp');
+```
+
+## Capability map
+
+| Member | Kind | Description |
+| --- | --- | --- |
+| `CrossFileManager` | class | Entry point; created with an ordered loader chain. |
+| `loadString` | method | File content as a string. |
+| `loadFile` | method | File content as a `File`. |
+| `loadImageUi` | method | Decoded `dart:ui` image. |
+| `loadImageWidget` | method | Flutter `Image` widget. |
+| `exists` | method | Whether any loader can find the path. |
+| `existsInCache` | method | Whether the path is already cached. |
+| `warmUp` | method | Loads a file into cache ahead of need. |
+| `PlainAssetsLoader` | loader | Files bundled as Flutter assets. |
+| `ZipAssetsLoader` | loader | Files inside zip archives bundled as assets. |
+| `PlainFileLoader` | loader | Files on the local filesystem. |
+| `ZipFileLoader` | loader | Files inside zip archives on the filesystem. |
+| `PlainUrlLoader` | loader | Files downloaded from URLs. |
+| `ZipUrlLoader` | loader | Files inside zip archives downloaded from URLs. |
+| `PlainFirebaseLoader` | loader | Files in Firebase storage. |
+| `ZipFirebaseLoader` | loader | Files inside zip archives in Firebase storage. |
+| `CachedPlainFirebaseLoader` | loader | Firebase variant keeping downloads in cache. |
+| `CachedZipFirebaseLoader` | loader | Zip-Firebase variant keeping downloads in cache. |
+| `Loader` | abstract class | Contract for custom loaders — any data source can join the chain. |
+| `AssetsCrossFileManager` | class | Ready-made singleton manager over plain and zip assets. |
+
+## Usage
+
+The examples assume the import:
+
+```dart
+import 'package:cross_file_manager/cross_file_manager.dart';
+```
+
+### How a request travels
+
+![Request–response flow through the loader chain](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/request_response.webp)
+
+A load request walks the chain in order: each loader either produces the file or declines, and the first hit is cached and returned.
+
+![Direct path resolution](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/direct_path_to_file.webp)
+
+With cache-aware loaders, a repeated request short-circuits to the cached copy:
+
+![Direct path resolution with cache](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/direct_path_to_file_with_cache.webp)
+
+Zip loaders add one indirection: the archive itself is fetched by the underlying source, and the requested file is extracted from it — the way to ship thousands of small files as one download.
+
+![Path resolution through a zip archive](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/zip_path_to_file.webp)
+
+### Configuring the chain
+
+The constructor order defines the fallback order — assets first, then zip archives inside assets, then the filesystem, then the network:
+
+```dart
+final fm = await CrossFileManager.create(
   loaders: const [
     PlainAssetsLoader(),
     ZipAssetsLoader(),
     PlainFileLoader(),
     ZipFileLoader(),
+    PlainUrlLoader(),
   ],
 );
 ```
 
-### Use the Manager in App
+When the file is absent from assets, the next loader tries; when a level overrides a bundled file, placing `PlainFileLoader` first makes the override win. A custom source — Google Drive, Dropbox, an in-house CDN — joins the chain by subclassing `Loader`.
+
+### Loading files
 
 ```dart
-final r = await fm.loadString(path);
+final text = await fm.loadString(path);
+final file = await fm.loadFile(path);
+final uiImage = await fm.loadImageUi(path);
+final widget = await fm.loadImageWidget(path);
 ```
+
+### Cache control
 
 ```dart
-final r = await fm.loadFile(path);
+if (!await fm.existsInCache(path)) {
+  await fm.warmUp(path);
+}
 ```
 
-```dart
-final r = await fm.loadImageUi(path);
-```
+`warmUp` pulls a file into cache before it is needed — the right tool for splash-screen prefetching.
 
-```dart
-final r = await fm.loadImageWidget(path);
-```
+Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-```dart
-final r = await fm.exists(path);
-```
+## Platform notes and limitations
 
-```dart
-final r = await fm.existsInCache(path);
-```
+This is a Flutter package: image formats, the cache, and path resolution build on Flutter bindings, `flutter_cache_manager`, and `path_provider`. It does not run in a pure Dart VM program.
 
-```dart
-// Just add a file to cache for fast access in the future.
-await fm.warmUp(path);
-```
+URL and Firebase loaders require connectivity and the corresponding platform setup; zip loaders pay an extraction cost on first access and amortize it through the cache.
 
-The manager announced above will search file by `path` in the local assets,
-then in the zip archives of local assets,
-then in the local filesystem,
-then in the zip archives of local filesystem.
+The zip loaders locate archives through their underlying source loader — archive placement follows the same chain logic as the files themselves.
 
-It will return the first file found.
+## Verification
 
-See `example/main.dart` for more use cases:
+CI runs on Flutter stable across Ubuntu, macOS, and Windows. The workflow checks formatting, runs static analysis, and executes unit tests. When the package ships agent skills under `skills/`, the workflow also validates them with `skills_lint`.
 
-[<img src="https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/screenshots/zip_assets_demo.webp" width="600"/>](https://github.com/syrokomskyi/cross_file_manager/tree/master/example)
+See [Flutter CI](https://github.com/syrokomskyi/cross_file_manager/actions/workflows/flutter-ci.yml) and the [test suite](https://github.com/syrokomskyi/cross_file_manager/tree/master/test).
 
-## ✨ What's New
+## Contributing
 
-Look at [changelog](https://pub.dev/packages/cross_file_manager/changelog).
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/cross_file_manager/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/cross_file_manager/issues) for bug reports and feature proposals.
 
-## 👋 Welcome
+## Acknowledgements
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/cross_file_manager/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/cross_file_manager/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+No additional acknowledgements are recorded for this package.
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+## License and attribution
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/cross_file_manager/blob/master/LICENSE).
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
-
-The package **CrossFileManager** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/cross_file_manager). Feel free to report issues
-or create a pull-request there.
-
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/cross_file_manager).
-
-And here is a curated list of how you can help:
-
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
-
-## ✅ TODO (perhaps)
-
-Once you start using the **CrossFileManager**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
-
-- Separate the package to work with pure Dart.
-- Replace `File` to `WFile`. <https://pub.dev/packages/wfile>
-- Change chunks of code for transform images to [flutter_image_converter](https://pub.dartlang.org/packages/flutter_image_converter).
-
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
-
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
-
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) · open engineering

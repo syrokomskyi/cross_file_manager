@@ -1,21 +1,20 @@
 # Example
 
-## Getting Started
+This example demonstrates `cross_file_manager` in a small Flutter application: files are loaded through plain and zip asset loaders, with screenshots of the demos shipped in the package repository.
 
-This is a starting point for the examples of this package.
+## Prerequisites
 
-A few resources to get you started if this is your first project.
+- Flutter stable with a configured device, emulator, or desktop target.
+- Package dependencies installed in the example directory.
 
-### Dart
+## Run
 
-- [Get the Dart SDK](https://dart.dev/get-dart)
-- [Online documentation](https://dart.dev/guides)
-- [Learn Dart in Y minutes](https://learnxinyminutes.com/docs/dart)
+From the package repository root:
 
-### Flutter
+```sh
+cd example
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
-- [Online documentation](https://flutter.dev/doc)
-- [Awesome Flutter](https://github.com/Solido/awesome-flutter)
-- [The ultimate Flutter resources](https://github.com/yassine-bennkhay/Ultimate-Flutter-Resources)
+The example declares its assets — including zip archives — in `example/pubspec.yaml`; the loader-chain configuration is in `example/lib/main.dart`.
