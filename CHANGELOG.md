@@ -5,6 +5,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ## Unreleased
 - Deleted the vacuous `expect(true, isTrue)` placeholder test; the real loader coverage (zip, url) is unaffected.
+- Removed the uninitialized warm-up memory-cache field, which could not be used successfully.
 
 - Fixed the zip asset lookup on Windows: logical asset paths inside zip archives are now joined with posix separators, as asset keys require on every platform.
 - Fixed the url joining on Windows: both url loaders now join base urls with posix separators, as urls require on every platform.

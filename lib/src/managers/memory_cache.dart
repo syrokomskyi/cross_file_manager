@@ -19,9 +19,6 @@ abstract class BaseMemoryCache {
   late final Cache<bool?> cacheExists;
 
   @protected
-  late final Cache<bool?> cacheWarmUp;
-
-  @protected
   late final Cache<File?> cacheFile;
 
   @protected
