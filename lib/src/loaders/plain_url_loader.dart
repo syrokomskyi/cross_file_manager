@@ -13,7 +13,9 @@ class PlainUrlLoader extends Loader {
 
   final String base;
 
-  String url(String path) => p.join(base, path);
+  // URLs are posix-style on every platform, unlike `p.join` results
+  // on Windows.
+  String url(String path) => p.posix.join(base, path);
 
   @override
   Future<bool> exists(String path) async {

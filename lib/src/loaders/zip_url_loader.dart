@@ -18,5 +18,7 @@ class ZipUrlLoader extends ZipLoader {
   @override
   Loader get sourceLoader => PlainUrlLoader(base: base);
 
-  String url(String path) => p.join(base, path);
+  // URLs are posix-style on every platform, unlike `p.join` results
+  // on Windows.
+  String url(String path) => p.posix.join(base, path);
 }
