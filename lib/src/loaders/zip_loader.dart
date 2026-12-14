@@ -86,11 +86,21 @@ abstract class ZipLoader extends Loader {
     final bytes = foundFile.readAsBytesSync();
     log('$runtimeType file size `${bytes.length}` bytes');
     final archive = ZipDecoder().decodeBytes(bytes);
-    final baseOutPath = p.dirname(p.join(await localPath, subPath));
+    final baseOutPath =
+        p.normalize(p.dirname(p.join(await localPath, subPath)));
     log('$runtimeType baseOutPath $baseOutPath');
     for (final file in archive) {
       log('$runtimeType file `$file`');
-      final out = p.join(baseOutPath, file.name);
+      final out = p.normalize(p.join(baseOutPath, file.name));
+      final relativeOut = p.relative(out, from: baseOutPath);
+      final outsideBase = relativeOut == '..' ||
+          relativeOut.startsWith('..${p.separator}') ||
+          p.isAbsolute(relativeOut);
+      if (outsideBase) {
+        log('$runtimeType skipping unsafe archive entry `${file.name}`');
+        continue;
+      }
+
       if (file.isFile) {
         log('$runtimeType getting content from `${file.name}` to `$out`');
         final data = file.content as List<int>;

@@ -7,6 +7,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 - Deleted the vacuous `expect(true, isTrue)` placeholder test; the real loader coverage (zip, url) is unaffected.
 - Removed the uninitialized warm-up memory-cache field, which could not be used successfully.
 - Restored the documented Firebase loader wiring through `flutter_cache_manager_firebase`.
+- Fixed zip extraction so archive entries cannot write outside their extraction directory.
 
 - Fixed the zip asset lookup on Windows: logical asset paths inside zip archives are now joined with posix separators, as asset keys require on every platform.
 - Fixed the url joining on Windows: both url loaders now join base urls with posix separators, as urls require on every platform.
