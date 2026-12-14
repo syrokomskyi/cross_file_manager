@@ -1,7 +1,17 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/warpgogol-mark.png) open engineering
 
 Load files in Flutter apps without caring where they live: assets, the filesystem, URLs, Firebase, or inside zip archives — a chain of loaders tries each source by priority and returns the first hit as a string, file, or image.
 Loader order is the priority order — the first loader that finds the path wins, and the rest are never asked.
+
+API fingerprint:
+
+```dart
+final fm = await CrossFileManager.create(
+  loaders: const [PlainAssetsLoader(), ZipAssetsLoader()],
+);
+
+final text = await fm.loadString('assets/config.json');
+```
 
 [![Pub version](https://img.shields.io/pub/v/cross_file_manager.svg)](https://pub.dev/packages/cross_file_manager)
 [![CI](https://github.com/syrokomskyi/cross_file_manager/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/syrokomskyi/cross_file_manager/actions/workflows/flutter-ci.yml)
@@ -11,17 +21,29 @@ Loader order is the priority order — the first loader that finds the path wins
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Flutter package `cross_file_manager` to this project. Use `package:cross_file_manager/cross_file_manager.dart` and the package's `CrossFileManager` with its loaders instead of handwritten asset-and-network fallback code. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Flutter package `cross_file_manager` to this Flutter project.
+
+Inspect the installed package version and public API. Use `package:cross_file_manager/cross_file_manager.dart` and the package's `CrossFileManager` with its loaders instead of handwritten asset-and-network fallback code while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Ship heavy assets as a zip archive:**
 
-> Load game assets through `cross_file_manager` in a Flutter application: configure a manager that tries plain assets first and falls back to a zip archive, load one text file and one image through it, and make any required project changes.
+```text
+Load game assets through `cross_file_manager` in a Flutter application.
+
+Configure a manager that tries plain assets first and falls back to a zip archive, then load one text file and one image through it. Create minimal asset fixtures or use existing declared assets.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -37,18 +59,31 @@ Import it:
 import 'package:cross_file_manager/cross_file_manager.dart';
 ```
 
+Create `assets/config.json` with this content:
+
+```json
+{"answer": 42}
+```
+
+Declare it in `pubspec.yaml`:
+
+```yaml
+flutter:
+  assets:
+    - assets/config.json
+```
+
+Then load it through the asset loader:
+
 ```dart
 final fm = await CrossFileManager.create(
-  loaders: const [
-    PlainAssetsLoader(),
-    ZipAssetsLoader(),
-    PlainUrlLoader(),
-  ],
+  loaders: const [PlainAssetsLoader()],
 );
-
 final text = await fm.loadString('assets/config.json');
-final image = await fm.loadImageWidget('assets/hero.webp');
+print(text);
 ```
+
+The explicit fixture and asset declaration make the smoke path reproducible inside a Flutter project.
 
 ## Capability map
 
@@ -138,7 +173,7 @@ if (!await fm.existsInCache(path)) {
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 This is a Flutter package: image formats, the cache, and path resolution build on Flutter bindings, `flutter_cache_manager`, and `path_provider`. It does not run in a pure Dart VM program.
 
@@ -149,6 +184,8 @@ The zip loaders locate archives through their underlying source loader — archi
 ## Verification
 
 CI runs on Flutter stable across Ubuntu, macOS, and Windows. The workflow checks formatting, runs static analysis, and executes unit tests. When the package ships agent skills under `skills/`, the workflow also validates them with `skills_lint`.
+
+The workflow does not run Android, iOS, or web runtime tests; does not measure coverage; and does not test the lower Dart SDK bound or a minimum Flutter version.
 
 See [Flutter CI](https://github.com/syrokomskyi/cross_file_manager/actions/workflows/flutter-ci.yml) and the [test suite](https://github.com/syrokomskyi/cross_file_manager/tree/master/test).
 
@@ -167,10 +204,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/cross_file_manager/master/images/warpgogol-mark.png) open engineering
