@@ -3,6 +3,12 @@
 All notable changes to the project `CrossFileManager` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Fixed the zip asset lookup on Windows: logical asset paths inside zip archives are now joined with posix separators, as asset keys require on every platform.
+- Fixed the url joining on Windows: both url loaders now join base urls with posix separators, as urls require on every platform.
+- Added extraction tests with a zip fixture and url joining tests.
+
 ## 0.4.12
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
