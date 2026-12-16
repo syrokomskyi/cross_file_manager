@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.0
+
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.13.0 <4.0.0` for the current runtime dependency line.
+- Raised the minimum Flutter constraint to `>=3.47.0` for the current Flutter package dependency line.
+- Updated runtime dependency constraints to the maximum resolvable line: `material_ui` `^1.14.0`, `path` `>=1.9.1 <3.0.0`.
+- Removed unused direct development dependencies: `test`.
+
 ## 1.0.0
 
 ### Changed
