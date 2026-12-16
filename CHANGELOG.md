@@ -1,93 +1,148 @@
 # Changelog
 
-All notable changes to the project `CrossFileManager` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
-- Deleted the vacuous `expect(true, isTrue)` placeholder test; the real loader coverage (zip, url) is unaffected.
-- Removed the uninitialized warm-up memory-cache field, which could not be used successfully.
-- Restored the documented Firebase loader wiring through `flutter_cache_manager_firebase`.
-- Fixed zip extraction so archive entries cannot write outside their extraction directory.
 
-- Fixed the zip asset lookup on Windows: logical asset paths inside zip archives are now joined with posix separators, as asset keys require on every platform.
-- Fixed the url joining on Windows: both url loaders now join base urls with posix separators, as urls require on every platform.
-- Added extraction tests with a zip fixture and url joining tests.
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Mechanically advanced the example artifact to 2.0.0 as part of the same fleet-wide reset.
+- Applied the current Flutter tool's Windows scaffold migration in the example so local builds no longer rewrite the runner project.
+
+### Security
+
+- Zip extraction now prevents archive entries from writing outside their extraction directory.
+
+### Fixed
+
+- Restored the documented Firebase loader wiring through `flutter_cache_manager_firebase`.
+- Zip asset lookup on Windows now joins logical asset paths with POSIX separators, as asset keys require on every platform.
+- Both URL loaders now join base URLs with POSIX separators on Windows.
+- Removed the uninitialized warm-up memory-cache field and the vacuous placeholder test.
+- Added extraction tests with a zip fixture and URL-joining tests.
 
 ## 0.4.12
 
-- Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
-- Enhanced [Fresher's badge](https://github.com/signmotion/fresher).
+### Docs
+
+- Added the webduet.de link and refreshed the Fresher badge.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.4.11
 
-- Enhanced `README`: added an opening speech in Welcome section, What's New section, shorted sentences, added a link to [CodeTriangle](https://codetriage.com), replaced badges with supported platforms to <https://badgen.net/pub>, etc.
+### Docs
+
+- Iterated on README presentation and platform metadata.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.4.10
+
+### CI/Infra
 
 - Fixed CI.
 
 ## 0.4.9
 
-- Added a link to [CodeTriangle](https://codetriage.com) in `README`.
-- Provided CodeFactor badge in `README`.
-- Added emojis to **Usage** and **Welcome** sections in `README`.
-- Changed a representation of supported platforms and SDKs in `README`.
+### Docs
+
+- Added contribution, quality, platform, and SDK information to README.
 
 ## 0.4.8
 
-- Enhanced image representations in `README`.
-- Provided more badges to `README`.
+### Docs
+
+- Improved image and badge presentation.
 
 ## 0.4.7
 
+### Docs
+
+- Added screenshots and badges.
+
+### CI/Infra
+
 - Added CI.
-- Included screenshots.
-- Provided badges to `README`.
 
 ## 0.4.4
 
-- Updated `README`.
+### Docs
+
+- Updated README.
 
 ## 0.4.3
 
-- Added a cover to `README`.
+### Docs
+
+- Added cover artwork.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.4.2
 
-- Updated `README`.
+### Docs
+
+- Updated README.
 
 ## 0.4.1
 
-- Upgraded libraries and analysis options.
-- Corrected deprecated values.
+### CI/Infra
+
+- Upgraded libraries and analysis options; corrected deprecated values.
 
 ## 0.4.0
 
-- Upgraded SDK.
+### CI/Infra
+
+- Upgraded the SDK constraint.
 
 ## 0.3.1
+
+### Docs
 
 - Added documentation.
 
 ## 0.3.0
 
-- Optimized when not use memory cache.
-- Added a truncate log output for long string.
-- Added Windows platform.
-- Truncated long strings for log output.
+### Added
+
+- Added Windows platform support.
+
+### Changed
+
+- Optimized behavior when memory cache is not used and truncated long log output.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.2.0
 
+### Added
+
 - Added `PlainFileLoader` and `ZipFileLoader`.
-- Implemented a load image into the format dart:ui.
-- Fixed error when set `clear cache` option.
-- Refactoring `MemoryCache`.
+- Implemented loading images into `dart:ui` format.
+
+### Fixed
+
+- Fixed the clear-cache option and refactored `MemoryCache`.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
