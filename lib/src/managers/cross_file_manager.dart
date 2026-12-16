@@ -16,8 +16,8 @@ class CrossFileManager {
     required this.loaders,
     this.useMemoryCache = true,
     this.log = kDebugMode ? li : liSilent,
-  })  : assert(loaders.isNotEmpty),
-        memoryCache = useMemoryCache ? MemoryCache() : FakeMemoryCache() {
+  }) : assert(loaders.isNotEmpty),
+       memoryCache = useMemoryCache ? MemoryCache() : FakeMemoryCache() {
     log('started with `useMemoryCache` $useMemoryCache');
   }
 
@@ -208,10 +208,7 @@ class CrossFileManager {
       defImageWidget;
 
   /// \see [Loader.loadImageUi]
-  Future<ui.Image?> loadImageUi(
-    String path, {
-    List<Loader>? loaders,
-  }) async {
+  Future<ui.Image?> loadImageUi(String path, {List<Loader>? loaders}) async {
     if (loaders == null && useMemoryCache) {
       log('loadImageUi($path) look at into the memory cache...');
       final r = await memoryCache.getImageUi(path);
@@ -265,8 +262,7 @@ class CrossFileManager {
     String path, {
     List<Loader>? loaders,
     String? def,
-  }) async =>
-      await loadString(path, loaders: loaders) ?? def ?? defString;
+  }) async => await loadString(path, loaders: loaders) ?? def ?? defString;
 
   /// Clear memory cache and caches of all loaders.
   /// \see [Loader.clearCache]

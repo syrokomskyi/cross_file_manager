@@ -44,9 +44,13 @@ abstract class BaseMemoryCache {
     cacheExists = await _store.cache<bool>(name: 'exists', maxEntries: 400);
     cacheFile = await _store.cache<File?>(name: 'file', maxEntries: 50);
     cacheImageWidget = await _store.cache<widgets.Image?>(
-        name: 'image_widget', maxEntries: 50);
-    cacheImageUi =
-        await _store.cache<ui.Image?>(name: 'image_ui', maxEntries: 50);
+      name: 'image_widget',
+      maxEntries: 50,
+    );
+    cacheImageUi = await _store.cache<ui.Image?>(
+      name: 'image_ui',
+      maxEntries: 50,
+    );
     cacheString = await _store.cache<String>(name: 'string', maxEntries: 100);
   }
 

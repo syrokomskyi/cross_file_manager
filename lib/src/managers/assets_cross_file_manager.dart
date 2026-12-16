@@ -8,10 +8,7 @@ import 'cross_file_manager.dart';
 /// The file manager for load data from local assets. Variant 1 (variable).
 /// \see /example/lib/main.dart
 final assetsCrossFileManager = CrossFileManager.create(
-  loaders: const [
-    PlainAssetsLoader(),
-    ZipAssetsLoader(),
-  ],
+  loaders: const [PlainAssetsLoader(), ZipAssetsLoader()],
   needClearCache: false,
 );
 
@@ -26,10 +23,7 @@ class AssetsCrossFileManager {
 
   static final crossFileManager = CrossFileManager.create(
     // local priority without archive
-    loaders: const [
-      PlainAssetsLoader(),
-      ZipAssetsLoader(),
-    ],
+    loaders: const [PlainAssetsLoader(), ZipAssetsLoader()],
     needClearCache: false,
   );
 

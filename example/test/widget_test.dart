@@ -3,8 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('The demo app builds and loads the assets file manager',
-      (WidgetTester tester) async {
+  testWidgets('The demo app builds and loads the assets file manager', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const App());
     expect(find.byType(MaterialApp), findsOneWidget);
 

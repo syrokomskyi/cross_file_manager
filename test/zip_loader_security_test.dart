@@ -15,38 +15,40 @@ void main() {
   final tempDir = Directory.systemTemp.createTempSync('cfm_zip_security_test');
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(
-    const MethodChannel('plugins.flutter.io/path_provider'),
-    (call) async => tempDir.path,
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (call) async => tempDir.path,
+      );
+
+  test(
+    'ZipLoader does not extract entries outside the archive directory',
+    () async {
+      final evilBytes = utf8.encode('evil');
+      final flowBytes = utf8.encode('Hallo');
+      final archive = Archive()
+        ..addFile(ArchiveFile('../evil.txt', evilBytes.length, evilBytes))
+        ..addFile(ArchiveFile('kb/flow.csv', flowBytes.length, flowBytes));
+      final zipBytes = ZipEncoder().encode(archive);
+
+      final sourceLoader = _MemoryLoader(
+        tempDir: tempDir,
+        files: {'test/fixtures/kb.zip': zipBytes},
+      );
+      final loader = _TestZipLoader(sourceLoader);
+
+      final file = await loader.loadFile('test/fixtures/kb/flow.csv');
+      expect(file, isNotNull);
+      expect(file!.readAsStringSync(), 'Hallo');
+
+      final evilFile = File(
+        p.join(tempDir.path, 'cfm', 'zip', 'test', 'evil.txt'),
+      );
+      expect(
+        evilFile.existsSync(),
+        isFalse,
+        reason: 'zip entry escaped its extraction directory',
+      );
+    },
   );
-
-  test('ZipLoader does not extract entries outside the archive directory',
-      () async {
-    final evilBytes = utf8.encode('evil');
-    final flowBytes = utf8.encode('Hallo');
-    final archive = Archive()
-      ..addFile(ArchiveFile('../evil.txt', evilBytes.length, evilBytes))
-      ..addFile(ArchiveFile('kb/flow.csv', flowBytes.length, flowBytes));
-    final zipBytes = ZipEncoder().encode(archive);
-
-    final sourceLoader = _MemoryLoader(
-      tempDir: tempDir,
-      files: {'test/fixtures/kb.zip': zipBytes},
-    );
-    final loader = _TestZipLoader(sourceLoader);
-
-    final file = await loader.loadFile('test/fixtures/kb/flow.csv');
-    expect(file, isNotNull);
-    expect(file!.readAsStringSync(), 'Hallo');
-
-    final evilFile = File(
-      p.join(tempDir.path, 'cfm', 'zip', 'test', 'evil.txt'),
-    );
-    expect(
-      evilFile.existsSync(),
-      isFalse,
-      reason: 'zip entry escaped its extraction directory',
-    );
-  });
 }
 
 final class _TestZipLoader extends ZipLoader {

@@ -12,9 +12,7 @@ import '../log.dart';
 
 /// The base class for load and transform resources to Dart & Flutter objects.
 abstract class Loader {
-  const Loader({
-    this.log = kDebugMode ? li : liSilent,
-  });
+  const Loader({this.log = kDebugMode ? li : liSilent});
 
   final Log log;
 

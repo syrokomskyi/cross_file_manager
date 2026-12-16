@@ -10,9 +10,9 @@ void main() {
   final tempDir = Directory.systemTemp.createTempSync('cfm_zip_test');
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(
-    const MethodChannel('plugins.flutter.io/path_provider'),
-    (call) async => tempDir.path,
-  );
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (call) async => tempDir.path,
+      );
 
   // The logical asset path segments must be joined with forward slashes:
   // asset keys are posix-style on every platform, while `package:path`

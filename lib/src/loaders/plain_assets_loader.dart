@@ -34,8 +34,10 @@ class PlainAssetsLoader extends Loader {
 
     final pathToFile = pp.join(await localPath, path);
     final file = File(pathToFile);
-    final prepared =
-        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
+    final prepared = bytes.buffer.asUint8List(
+      bytes.offsetInBytes,
+      bytes.lengthInBytes,
+    );
     final dir = pp.dirname(pathToFile);
     Directory(dir).createSync(recursive: true);
     await file.writeAsBytes(prepared);

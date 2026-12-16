@@ -11,9 +11,9 @@ void main() {
   final tempDir = Directory.systemTemp.createTempSync('cfm_firebase_test');
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(
-    const MethodChannel('plugins.flutter.io/path_provider'),
-    (call) async => tempDir.path,
-  );
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (call) async => tempDir.path,
+      );
 
   test('PlainFirebaseLoader wires the Firebase cache manager', () {
     const loader = PlainFirebaseLoader();
