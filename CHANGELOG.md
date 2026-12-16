@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Changed
+
+- Narrowed runtime dependency constraints to explicit current-version caret ranges: `path` `^1.9.1`.
+
 ## 1.1.0
 
 ### Changed
