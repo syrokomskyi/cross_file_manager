@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
-## Unreleased
+## 1.1.2
 
 ### Fixed
 
