@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
+## Unreleased
+
+### Fixed
+
+- Constrained the transitive `platform` dependency to `^3.2.0` so lower-resolution installs no longer compile against `platform` 3.0.0, which references the removed `Platform.packageRoot` API on current SDKs.
+
 ## 1.1.1
 
 ### Changed

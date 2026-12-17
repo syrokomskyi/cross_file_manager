@@ -29,6 +29,7 @@ dependencies:
   #flutter_cache_manager_firebase: ^2.0.1
   path: "^1.9.1"
   path_provider: ^2.1.6
+  platform: ^3.2.0
   stash: ^5.2.0
   stash_memory: ^5.2.0
 
